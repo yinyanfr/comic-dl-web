@@ -28,29 +28,36 @@ export function testServices(directory: string) {
   const servers = new Set<() => Promise<void>>();
 
   return {
-    async start(environment: NodeJS.ProcessEnv = {}) {
+    async start(
+      environment: NodeJS.ProcessEnv = {},
+      { development = false } = {},
+    ) {
       await mkdir(join(directory, "archives"), { recursive: true });
-      const child = spawn(process.execPath, ["server.ts"], {
-        env: {
-          ...process.env,
-          HOST: "127.0.0.1",
-          PORT: "0",
-          NODE_ENV: "test",
-          COMIC_DL_WEB_FIXTURE: "0",
-          COMIC_DL_WEB_EXTENSIONS: "",
-          COMIC_DL_WEB_EXTENSION_DIR: join(directory, "extensions"),
-          COMIC_DL_WEB_SOURCE_STATE: join(directory, "sources.json"),
-          COMIC_DL_WEB_SHELF: join(directory, "shelf.sqlite"),
-          COMIC_DL_WEB_OUTPUT: join(directory, "archives"),
-          COMIC_DL_WEB_WATCH_INTERVAL: "1",
-          COMIC_DL_WEB_OUTPUT_MARKER: undefined,
-          COMIC_DL_WEB_ADMIN_ORIGIN: undefined,
-          COMIC_DL_WEB_ADMIN_PASSWORD: undefined,
-          COMIC_DL_WEB_ENABLE_EXTENSION_MANAGEMENT: "0",
-          ...environment,
+      const child = spawn(
+        process.execPath,
+        ["server.ts", ...(development ? ["--dev"] : [])],
+        {
+          env: {
+            ...process.env,
+            HOST: "127.0.0.1",
+            PORT: "0",
+            NODE_ENV: development ? "development" : "test",
+            COMIC_DL_WEB_FIXTURE: "0",
+            COMIC_DL_WEB_EXTENSIONS: "",
+            COMIC_DL_WEB_EXTENSION_DIR: join(directory, "extensions"),
+            COMIC_DL_WEB_SOURCE_STATE: join(directory, "sources.json"),
+            COMIC_DL_WEB_SHELF: join(directory, "shelf.sqlite"),
+            COMIC_DL_WEB_OUTPUT: join(directory, "archives"),
+            COMIC_DL_WEB_WATCH_INTERVAL: "1",
+            COMIC_DL_WEB_OUTPUT_MARKER: undefined,
+            COMIC_DL_WEB_ADMIN_ORIGIN: undefined,
+            COMIC_DL_WEB_ADMIN_PASSWORD: undefined,
+            COMIC_DL_WEB_ENABLE_EXTENSION_MANAGEMENT: "0",
+            ...environment,
+          },
+          stdio: ["ignore", "pipe", "pipe"],
         },
-        stdio: ["ignore", "pipe", "pipe"],
-      });
+      );
       let stderr = "";
       child.stderr.setEncoding("utf8").on("data", (chunk: string) => {
         stderr += chunk;

@@ -22,9 +22,9 @@ test("词典保留参数和值，且不递归替换或翻译参数", () => {
   );
   expect(translator("en")("unknown")).toBe("unknown");
   expect(translator("en")("toString")).toBe("toString");
-  expect(pageTitle([{ id: "root", data: { locale: "ja" } }], "书架")).toBe(
-    "本棚 · comic-dl-web",
-  );
+  expect(
+    pageTitle([{ id: "root", loaderData: { locale: "ja" } }], "书架"),
+  ).toBe("本棚 · comic-dl-web");
 });
 
 test("每个翻译都有中英日文本且完整保留占位符", () => {

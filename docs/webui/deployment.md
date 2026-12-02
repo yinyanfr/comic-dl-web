@@ -9,7 +9,7 @@ comic-dl-web 面向单用户、单进程、单实例部署。推荐在 NAS 本�
 
 ## 部署产物与发布状态
 
-已发布镜像 `ghcr.io/yinyanfr/comic-dl-web:0.1.0`，平台为 `linux/amd64`、`linux/arm64`，Docker 自动选择对应架构，不支持 ARMv7。仓库提供完整的 [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml)、Dockerfile 和宿主机 Nginx 示例。
+已发布镜像 `ghcr.io/yinyanfr/comic-dl-web:0.1.1`，平台为 `linux/amd64`、`linux/arm64`，Docker 自动选择对应架构，不支持 ARMv7。仓库提供完整的 [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml)、Dockerfile 和宿主机 Nginx 示例。
 
 直接拉取已发布镜像，无需克隆仓库或本地构建。正式部署使用固定版本或 Release 中的摘要，不使用浮动 `latest`。镜像发布不代表已经完成你的 NAS、阅读器或真实来源验收。
 
@@ -22,7 +22,7 @@ comic-dl-web 面向单用户、单进程、单实例部署。推荐在 NAS 本�
    ```yaml
    services:
      comic-dl-web:
-       image: ghcr.io/yinyanfr/comic-dl-web:0.1.0
+       image: ghcr.io/yinyanfr/comic-dl-web:0.1.1
        user: "1000:1000"
        init: true
        restart: unless-stopped
@@ -188,7 +188,7 @@ Compose 使用 init，并给 SIGTERM 留 90 秒清理下载／watcher。长时�
 
 1. 停止 Web 和所有共享书架／输出的 CLI 写入者。
 2. 备份整个数据目录（SQLite 及仍存在的 WAL／SHM、设置、凭据、托管扩展）、`docker-compose.yml`，以及漫画目录及其隐藏身份文件。备份存放在数据和输出目录之外，限制读取权限，并验证可恢复。
-3. 将 `docker-compose.yml` 的 `image` 改为目标固定版本（如 `ghcr.io/yinyanfr/comic-dl-web:0.1.0`）或 Release 中的 `ghcr.io/yinyanfr/comic-dl-web@sha256:…` 摘要，查看版本说明，执行 `docker compose pull`、`docker compose up -d`。
+3. 将 `docker-compose.yml` 的 `image` 改为目标固定版本（如 `ghcr.io/yinyanfr/comic-dl-web:0.1.1`）或 Release 中的 `ghcr.io/yinyanfr/comic-dl-web@sha256:…` 摘要，查看版本说明，执行 `docker compose pull`、`docker compose up -d`。
 4. 验证登录、书架、设置、扩展、追更和一个实际归档。手动队列不恢复，追更队列恢复；所有登录失效。
 5. 回退前再次停止写入。若数据库 schema 已升级，不能只换旧镜像，须恢复匹配的旧备份。若期间已迁移／写入归档，也要检查并恢复对应输出快照，避免覆盖新文件。
 

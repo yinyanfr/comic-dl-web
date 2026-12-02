@@ -11,7 +11,7 @@
 - Release 使用完整英文 Changelog 正文，追加实际镜像标签、多架构摘要、拉取命令及工作流链接；生成 provenance / SBOM，摘要也写入工作流 Summary。
 - 发布工作流排队执行，不取消等待中的版本发布。失败后可在 Actions 重跑原推送工作流；重跑可能重建镜像，同提交已有 Release 的说明会同步新摘要。已发布版本不要复用到其他提交。
 - 首次推送后在 GitHub Packages 检查包与仓库关联及可见性；需要匿名拉取时将包设为公开，并从未登录环境验证。
-- 首版 `0.1.0` 已发布。用户部署直接使用 `ghcr.io/yinyanfr/comic-dl-web:0.1.0` 和包含环境变量的 `docker-compose.yml`，无需本地构建或 `.env`／override 文件；发布不等同于真实 NAS 验收。
+- 首版 `0.1.0` 已发布，本次准备 `0.1.1`。用户部署使用对应版本的 `ghcr.io/yinyanfr/comic-dl-web` 镜像和包含环境变量的 `docker-compose.yml`，无需本地构建或 `.env`／override 文件；发布不等同于真实 NAS 验收。
 
 ## 维护者发布步骤
 
@@ -58,6 +58,13 @@ CONTAINER_IMAGE=comic-dl-web:test npm run test:container
 - Compose 文件实际启动通过，验证空密码和缺失宿主机目录被拒绝，缺失目录不会被自动创建。
 - 两种应用镜像均验证实际 Nginx TLS 转发、Secure Cookie、登录、写操作、拒绝错误 Origin 和 SSE 两次连接。此结果不替代真实 NAS／远程代理／移动设备验收。
 - GitHub Actions 工作流其余配置与 ShellCheck 通过 actionlint；本机 actionlint 尚不识别 `concurrency.queue: max`，仅排除此项并按 GitHub 官方文档核验，与主项目保持一致。远端 CI、GHCR 发布与匿名拉取尚未运行。
+
+### 本机记录（2026-12-02，0.1.1）
+
+- Node.js 24.14.1；React Router 8.5.3、Vite 8.4.1、Express 5.3.0。
+- 检查、32 项单测、生产构建、25 项浏览器测试通过，包含开发服务器及生产构建的框架迁移回归。
+- 本机 Docker daemon 未运行，未重跑容器验收；发布仍须通过工作流中的 amd64／arm64 原生构建及容器验收。
+- 生产依赖审计无已知漏洞；完整依赖审计仍报告开发工具链原有的 `cross-spawn@7.0.6` Windows 命令注入漏洞，本次未扩展升级范围。
 
 ## 文档交接
 

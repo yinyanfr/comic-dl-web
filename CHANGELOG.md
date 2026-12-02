@@ -2,6 +2,41 @@
 
 For each release, add an English `## <version> — YYYY-MM-DD` entry with a summary and non-empty `###` sections. On pushes to `main`, the release workflow compares `package.json` with the version before the push, validates the lockfile and this entry, runs full verification, publishes the container, and uses this entry as the GitHub Release body.
 
+## 0.1.1 — 2026-12-02
+
+This maintenance release migrates the Web framework and HTTP server to React Router 8, Vite 8, and Express 5. It also includes the published-image, single-file Docker Compose deployment documentation added after 0.1.0. Shelf, source, download, and archive behavior remains unchanged.
+
+### Framework and server migration
+
+- Upgrade `react-router`, `@react-router/dev`, `@react-router/node`, and `@react-router/express` together from 7.18.7 to 8.5.3.
+- Upgrade Vite from 7.3.8 to 8.4.1, using its Rolldown/Oxc build pipeline and default Lightning CSS minification.
+- Upgrade Express from 4.22.3 to 5.3.0 and `@types/express` from 4.17.25 to 5.0.6.
+- Remove the React Router v8 future flags now enabled by default. Keep the existing middleware context, Vite Environment API, request pass-through, and trailing-slash-aware data request behavior.
+- Read root match `loaderData` when generating translated page titles, use an Express 5 named wildcard that also matches `/`, and stop mutating the Express query object on failed sign-in. Preserve the requested return destination across password retries.
+
+### Published-image deployment
+
+- Use `ghcr.io/yinyanfr/comic-dl-web:0.1.1` directly rather than building a local image for normal deployment.
+- Provide a complete `docker-compose.yml` with environment variables, credentials placeholders, ports, numeric UID/GID, and persistent bind mounts in one file. No `.env`, shell injection, or override file is required.
+- Update the README and Chinese, English, and Japanese deployment guides with matching full Compose examples, old-configuration migration, permissions, backup/upgrade instructions, and literal `$` escaping for passwords and cookies.
+- Test the actual standalone Compose template and keep the embedded documentation examples synchronized with it.
+
+### Compatibility, upgrades, and known limits
+
+- Continue to require Node.js 24. Keep TypeScript 6, comic-dl 4.1.0, and the bundled source adapter versions unchanged; the v3 core alias remains exclusively for migration tests.
+- Vite 8's default browser build targets are Chrome/Edge 111, Firefox 114, and Safari 16.4. Use a current browser for the Web UI.
+- No application configuration, shelf schema, archive path, or credential migration is introduced by this release. Stop the service and back up persistent data and the Compose file before upgrading; retain the existing `/data` and `/downloads` mounts.
+- Change `image` to `ghcr.io/yinyanfr/comic-dl-web:0.1.1`, then run `docker compose pull` and `docker compose up -d`. Restarting the container invalidates administrator sessions as before.
+
+### Verification and remaining limits
+
+- Local checks, all 32 unit tests, the production build, and all 25 browser tests passed. Added development/production regression coverage for root and nested data requests, HEAD, resource routes, 404 handling, client navigation, and translated page titles.
+- Local Docker was unavailable for this release preparation. Publication is gated on native amd64 and arm64 container builds and acceptance tests in GitHub Actions; earlier container results are not counted as validation of this migration.
+- Production dependency audit reports no known vulnerabilities. The development toolchain still includes the pre-existing `cross-spawn@7.0.6` Windows batch-file command injection advisory (GHSA-ghv9-86vm-4v8m); unrelated toolchain upgrades are outside this migration.
+- Real NAS, upstream-account, reader, and device-specific PWA acceptance limits from 0.1.0 still apply. Prefer localhost, a trusted LAN, or a VPN; direct public exposure remains unsupported as a recommended deployment.
+
+[Full comparison](https://github.com/yinyanfr/comic-dl-web/compare/v0.1.0...v0.1.1).
+
 ## 0.1.0 — 2026-11-28
 
 The first release of comic-dl-web: a shelf-first, single-user Web UI for comic-dl, designed to run continuously on a NAS or home server. Downloads and update checks run on the server; closing the browser does not stop them. This release brings together the initial application, download and shelf milestones, source marketplace, comic-dl 4.x integration, administrator authentication, three interface languages, online PWA installation, and container deployment.

@@ -20,6 +20,7 @@ test("认证校验来源、防止开放重定向、设置安全 Cookie 并限制
   async function login(
     password: string,
     origin = "https://comics.example.com",
+    next = "//evil.example",
   ) {
     return fetch(`${url}/auth/login`, {
       method: "POST",
@@ -30,7 +31,7 @@ test("认证校验来源、防止开放重定向、设置安全 Cookie 并限制
       },
       body: new URLSearchParams({
         password,
-        next: "//evil.example",
+        next,
         remember: "1",
       }),
     });
@@ -63,7 +64,22 @@ test("认证校验来源、防止开放重定向、设置安全 Cookie 并限制
     } finally {
       clock.mockRestore();
     }
-    for (let index = 0; index < 10; index++)
+    const retry = await login(
+      "wrong",
+      "https://comics.example.com",
+      "/settings?tab=sources",
+    );
+    expect(retry.status).toBe(401);
+    expect(await retry.text()).toContain(
+      'name="next" value="/settings?tab=sources"',
+    );
+    const retrySuccess = await login(
+      "secret",
+      "https://comics.example.com",
+      "/settings?tab=sources",
+    );
+    expect(retrySuccess.headers.get("location")).toBe("/settings?tab=sources");
+    for (let index = 0; index < 9; index++)
       expect((await login("wrong")).status).toBe(401);
     expect((await login("secret")).status).toBe(429);
   } finally {

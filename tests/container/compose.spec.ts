@@ -24,7 +24,7 @@ test("单文件 Compose 示例拒绝缺失路径，按非 root 身份启动并�
     composeFile,
     template
       .replace(
-        "ghcr.io/yinyanfr/comic-dl-web:0.1.0",
+        "ghcr.io/yinyanfr/comic-dl-web:0.1.1",
         process.env.CONTAINER_IMAGE ?? "comic-dl-web:test",
       )
       .replace('"1000:1000"', `"${uid}:${gid}"`)

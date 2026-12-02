@@ -195,7 +195,6 @@ ${error ? `<p role="alert">${escape(t(error))}</p>` : ""}
             until: previous?.until ?? Date.now() + windowMs,
           });
         }
-        request.query.next = returnPath(request.body?.next);
         loginPage(request, response, "密码错误。", 401);
         return;
       }

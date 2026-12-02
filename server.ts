@@ -85,7 +85,7 @@ const { comicsContext, createComicRuntime } =
 const { RouterContextProvider } = await import("react-router");
 const comics = await createComicRuntime();
 app.all(
-  "*",
+  "/{*splat}",
   createRequestHandler({
     build,
     getLoadContext: () => {

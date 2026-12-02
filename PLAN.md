@@ -8,13 +8,13 @@
 
 ## 技术栈与边界
 
-| 范围       | 选型                                                              |
-| ---------- | ----------------------------------------------------------------- |
-| Web        | React Router v7 Framework Mode、React、Vite、SSR、严格 TypeScript |
-| 样式       | Mantine + CSS Modules；Mantine 主题与 CSS 变量                    |
-| 服务端     | 常驻 Node.js 24、ESM、Zod 请求和配置校验                          |
-| 数据与更新 | loader/action、fetcher 和 revalidation；SSE 通知任务变化          |
-| 测试与部署 | Vitest、Playwright；单个服务镜像和 Docker Compose                 |
+| 范围       | 选型                                                                           |
+| ---------- | ------------------------------------------------------------------------------ |
+| Web        | React Router v8 Framework Mode、React、Vite 8、Express 5、SSR、严格 TypeScript |
+| 样式       | Mantine + CSS Modules；Mantine 主题与 CSS 变量                                 |
+| 服务端     | 常驻 Node.js 24、ESM、Zod 请求和配置校验                                       |
+| 数据与更新 | loader/action、fetcher 和 revalidation；SSE 通知任务变化                       |
+| 测试与部署 | Vitest、Playwright；单个服务镜像和 Docker Compose                              |
 
 - SSR 渲染初始页面；SSE 用于通知后续状态变化。重新连接后以 loader 或状态接口取回当前快照，不依赖重放所有事件。首版不另加客户端查询缓存。
 - 路由处理权限、输入校验和界面数据映射；服务端模块持有 downloader、书架及后台任务生命周期。业务能力通过 [`comic-dl` 公开 API](https://yinyanfr.github.io/comic-dl/guide/library/) 获取。CLI 原有的交互方式（如短命令、配置文件路径参数）无需逐字搬到网页。

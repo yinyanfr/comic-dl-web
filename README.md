@@ -47,7 +47,7 @@
 
 ## 快速试用：Docker Compose
 
-需要 Docker Engine 和 Compose 插件。直接使用已发布的 `ghcr.io/yinyanfr/comic-dl-web:0.1.0`，无需克隆源码或本地构建。将仓库的 [`docker-compose.yml`](docker-compose.yml) 保存到专用部署目录；[部署指南](docs/webui/deployment.md#docker-compose-快速启动)也提供完整配置。
+需要 Docker Engine 和 Compose 插件。直接使用已发布的 `ghcr.io/yinyanfr/comic-dl-web:0.1.1`，无需克隆源码或本地构建。将仓库的 [`docker-compose.yml`](docker-compose.yml) 保存到专用部署目录；[部署指南](docs/webui/deployment.md#docker-compose-快速启动)也提供完整配置。
 
 ```sh
 mkdir -p comic-dl-web

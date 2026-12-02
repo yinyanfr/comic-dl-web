@@ -48,10 +48,10 @@ export function translator(locale: Locale) {
 }
 
 export function pageTitle(
-  matches: readonly ({ id: string; data: unknown } | undefined)[],
+  matches: readonly ({ id: string; loaderData: unknown } | undefined)[],
   title: string,
 ) {
-  const data = matches.find((match) => match?.id === "root")?.data as
+  const data = matches.find((match) => match?.id === "root")?.loaderData as
     { locale?: Locale } | undefined;
   return `${translator(data?.locale ?? "zh-CN")(title)} · comic-dl-web`;
 }

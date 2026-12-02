@@ -39,7 +39,7 @@ test("主站的三语使用／部署文档有 frontmatter，且应用变量清�
 
 test("Compose 部署示例独立包含环境变量，不依赖宿主机变量注入", async () => {
   const compose = await readFile("docker-compose.yml", "utf8");
-  expect(compose).toContain("image: ghcr.io/yinyanfr/comic-dl-web:0.1.0");
+  expect(compose).toContain("image: ghcr.io/yinyanfr/comic-dl-web:0.1.1");
   expect(compose).toContain("environment:");
   expect(compose).toContain("COMIC_DL_WEB_ADMIN_PASSWORD:");
   expect(compose).toContain("COMIC_DL_WEB_ADMIN_ORIGIN:");
