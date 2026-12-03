@@ -9,7 +9,7 @@ comic-dl-web は単一ユーザー・単一プロセス・単一インスタン�
 
 ## 配布物と公開状態
 
-公開済みイメージは `ghcr.io/yinyanfr/comic-dl-web:0.1.1` です。`linux/amd64` と `linux/arm64` に対応し、Docker が適切なアーキテクチャを自動選択します。ARMv7 は対象外です。完全な [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml)、Dockerfile、ホスト上の Nginx の設定例を提供します。
+公開済みイメージは `ghcr.io/yinyanfr/comic-dl-web:0.1.2` です。`linux/amd64` と `linux/arm64` に対応し、Docker が適切なアーキテクチャを自動選択します。ARMv7 は対象外です。完全な [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml)、Dockerfile、ホスト上の Nginx の設定例を提供します。
 
 公開済みイメージを直接取得でき、ソース取得やローカルビルドは不要です。固定バージョンまたは Release のダイジェストを使用し、浮動 `latest` は使いません。公開済みであっても、実際の NAS、リーダー、配信元で検証済みであることを意味しません。
 
@@ -22,7 +22,7 @@ Docker Engine と Compose プラグイン付き Docker CLI が必要です。NAS
    ```yaml
    services:
      comic-dl-web:
-       image: ghcr.io/yinyanfr/comic-dl-web:0.1.1
+       image: ghcr.io/yinyanfr/comic-dl-web:0.1.2
        user: "1000:1000"
        init: true
        restart: unless-stopped
@@ -188,7 +188,7 @@ Compose は init を使い、SIGTERM に対してダウンロード／watcher �
 
 1. Web と、本棚／出力を共有するすべての CLI 書き込みを停止します。
 2. データ全体（SQLite、残っている WAL／SHM、設定、認証情報、管理対象拡張）、`docker-compose.yml`、漫画と隠し識別ファイルをバックアップします。元ディレクトリ外に保管し、アクセスを制限して復元も確認してください。
-3. リリース説明を読み、`docker-compose.yml` の `image` を対象の固定バージョン（例：`ghcr.io/yinyanfr/comic-dl-web:0.1.1`）または Release の `ghcr.io/yinyanfr/comic-dl-web@sha256:…` ダイジェストへ変更し、`docker compose pull`、`docker compose up -d` を実行します。
+3. リリース説明を読み、`docker-compose.yml` の `image` を対象の固定バージョン（例：`ghcr.io/yinyanfr/comic-dl-web:0.1.2`）または Release の `ghcr.io/yinyanfr/comic-dl-web@sha256:…` ダイジェストへ変更し、`docker compose pull`、`docker compose up -d` を実行します。
 4. ログイン、本棚、設定、拡張、自動追跡、実際のアーカイブを検証します。手動キューは復元されず、watcher キューは復元されます。ログインはすべて無効になります。
 5. 戻す前にも書き込みを止めます。DB schema が変わった場合、古いイメージだけでは戻せず、対応する旧バックアップが必要です。その間にアーカイブを移行／作成した場合は、新規ファイルを上書きしないよう出力側のスナップショットも確認・復元します。
 

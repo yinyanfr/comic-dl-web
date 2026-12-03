@@ -2,7 +2,34 @@
 
 For each release, add an English `## <version> — YYYY-MM-DD` entry with a summary and non-empty `###` sections. On pushes to `main`, the release workflow compares `package.json` with the version before the push, validates the lockfile and this entry, runs full verification, publishes the container, and uses this entry as the GitHub Release body.
 
+## 0.1.2 — 2026-12-03
+
+This release includes the React Router 8, Vite 8, Express 5, and standalone Docker Compose updates prepared for 0.1.1, plus a fix for development-server cold starts. Version 0.1.1 did not pass the publication gate and was not published; upgrade directly from 0.1.0 to 0.1.2.
+
+### Framework and deployment updates
+
+- Upgrade the four React Router packages to 8.5.3, Vite to 8.4.1, Express to 5.3.0, and Express types to 5.0.6. Retain Node.js 24, TypeScript 6, comic-dl 4.1.0, and the existing source adapters.
+- Apply the React Router match-data and Express wildcard/query compatibility changes detailed in the 0.1.1 preparation notes below.
+- Provide synchronized Chinese, English, and Japanese deployment guides and a standalone Compose file pinned to `ghcr.io/yinyanfr/comic-dl-web:0.1.2`. No local image build, `.env`, or override file is required.
+
+### Cold-start fix and regression coverage
+
+- Explicitly pre-bundle `@mantine/core` and `@mantine/hooks` before the browser requests the application entry. Previously, discovering these dependencies during first-page hydration invalidated already-issued React dependency URLs, returning `504 Outdated Optimize Dep` and failing the dynamic client-entry import.
+- Support `node server.ts --dev --force` and use it in development browser tests so an existing Vite cache cannot hide this regression. Production server behavior is unchanged.
+- Keep the zero-page-error assertion and development/production navigation, data-request, resource, and translated-title coverage; do not filter the module-loading error or skip the failing test.
+
+### Compatibility, upgrades, and known limits
+
+- No shelf schema, application configuration, credential, or archive-path migration is introduced. Back up persistent data and the Compose file, retain `/data` and `/downloads`, change the image to `ghcr.io/yinyanfr/comic-dl-web:0.1.2`, and run `docker compose pull` followed by `docker compose up -d`.
+- Administrator sessions are invalidated on restart. Use a current browser; Vite 8 targets Chrome/Edge 111, Firefox 114, and Safari 16.4 by default.
+- The failed 0.1.1 workflow passed native amd64/arm64 container acceptance, but those results do not validate this new commit. Publication of 0.1.2 still requires all CI and native container gates to pass.
+- The pre-existing development-only `cross-spawn@7.0.6` advisory and real NAS, account, reader, and device-specific acceptance limits remain as described below. Prefer localhost, trusted LAN, or VPN deployment.
+
+[Full comparison](https://github.com/yinyanfr/comic-dl-web/compare/v0.1.0...v0.1.2).
+
 ## 0.1.1 — 2026-12-02
+
+Publication was blocked by the development cold-start regression fixed in 0.1.2. This version was not published; the following notes record its preparation.
 
 This maintenance release migrates the Web framework and HTTP server to React Router 8, Vite 8, and Express 5. It also includes the published-image, single-file Docker Compose deployment documentation added after 0.1.0. Shelf, source, download, and archive behavior remains unchanged.
 

@@ -46,6 +46,7 @@ async function startVite() {
   const { createServer, isRunnableDevEnvironment } = await import("vite");
   const vite = await createServer({
     server: { middlewareMode: true, hmr: { server } },
+    optimizeDeps: { force: process.argv.includes("--force") },
     appType: "custom",
   });
   const ssr = vite.environments.ssr;

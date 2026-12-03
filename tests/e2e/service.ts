@@ -35,7 +35,8 @@ export function testServices(directory: string) {
       await mkdir(join(directory, "archives"), { recursive: true });
       const child = spawn(
         process.execPath,
-        ["server.ts", ...(development ? ["--dev"] : [])],
+        // Exercise dependency pre-bundling even when a local Vite cache exists.
+        ["server.ts", ...(development ? ["--dev", "--force"] : [])],
         {
           env: {
             ...process.env,

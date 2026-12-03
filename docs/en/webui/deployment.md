@@ -9,7 +9,7 @@ For UI workflows, see [Usage](usage.md). Deployment files live in the [comic-dl-
 
 ## Artifacts and release status
 
-The published image is `ghcr.io/yinyanfr/comic-dl-web:0.1.1`, supporting `linux/amd64` and `linux/arm64`, not ARMv7. Docker selects the matching architecture automatically. The repository provides a complete [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml), Dockerfile, and host-Nginx example.
+The published image is `ghcr.io/yinyanfr/comic-dl-web:0.1.2`, supporting `linux/amd64` and `linux/arm64`, not ARMv7. Docker selects the matching architecture automatically. The repository provides a complete [`docker-compose.yml`](https://github.com/yinyanfr/comic-dl-web/blob/main/docker-compose.yml), Dockerfile, and host-Nginx example.
 
 Pull the published image directly; no source checkout or local build is needed. Use a fixed version or a digest from the Release, not a floating `latest`. Publication does not imply that your NAS, reader, or real sources have been validated.
 
@@ -22,7 +22,7 @@ Install Docker Engine and the Docker CLI with the Compose plugin. If a NAS GUI c
    ```yaml
    services:
      comic-dl-web:
-       image: ghcr.io/yinyanfr/comic-dl-web:0.1.1
+       image: ghcr.io/yinyanfr/comic-dl-web:0.1.2
        user: "1000:1000"
        init: true
        restart: unless-stopped
@@ -188,7 +188,7 @@ Compose uses init and allows 90 seconds for SIGTERM cleanup of downloads/watcher
 
 1. Stop Web and all CLI writers sharing the shelf/output.
 2. Back up the entire data directory, including SQLite and any WAL/SHM, settings, credentials, and managed packages; `docker-compose.yml`; and comics including hidden identity metadata. Store backups outside the source directories, restrict access, and test restoration.
-3. Change `image` in `docker-compose.yml` to the target fixed version (such as `ghcr.io/yinyanfr/comic-dl-web:0.1.1`) or the Release's `ghcr.io/yinyanfr/comic-dl-web@sha256:…` digest, review release notes, then run `docker compose pull` and `docker compose up -d`.
+3. Change `image` in `docker-compose.yml` to the target fixed version (such as `ghcr.io/yinyanfr/comic-dl-web:0.1.2`) or the Release's `ghcr.io/yinyanfr/comic-dl-web@sha256:…` digest, review release notes, then run `docker compose pull` and `docker compose up -d`.
 4. Verify login, shelf, settings, extensions, following, and an actual archive. Manual queues do not recover; watcher queues do. All sessions are invalidated.
 5. Stop writers again before rollback. If the database schema changed, switching to an old image is insufficient: restore matching old backups. If archives were migrated/written meanwhile, reconcile or restore the corresponding output snapshot without clobbering new files.
 
